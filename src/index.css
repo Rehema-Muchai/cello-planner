@@ -1,0 +1,401 @@
+:root {
+  --bg-cream: #FDFBF7;
+  --bg-lavender-light: #F3E5F5;
+  --primary-lavender: #9575CD;
+  --primary-lavender-hover: #7E57C2;
+  --accent-gold: #D4AF37;
+  --text-dark: #2C2C2C;
+  --text-light: #666666;
+  --white: #FFFFFF;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--text-dark);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-weight: 600;
+}
+
+/* Complete Dark Mode Theme - Professional & High Contrast */
+.dark-mode {
+  /* Backgrounds - Layered for depth */
+  --bg-cream: #0f0e17;           /* Main background (very dark) */
+  --bg-lavender-light: #1a1932;  /* Secondary background (cards, panels) */
+  --white: #232142;              /* Elevated surfaces (modals, inputs) */
+  
+  /* Text - High contrast for readability */
+  --text-dark: #fffffe;          /* Primary text (pure white) */
+  --text-light: #a7a9be;         /* Secondary text (muted but visible) */
+  
+  /* Accents - Vibrant but not harsh */
+  --primary-lavender: #a78bfa;   /* Main brand color */
+  --primary-lavender-hover: #c4b5fd;
+  --accent-gold: #fbbf24;
+  
+  /* Status colors - Bright and clear */
+  --success: #34d399;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  
+  /* Borders & Shadows */
+  --border-color: rgba(167, 139, 250, 0.2);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+/* Dark mode specific overrides for better visibility */
+.dark-mode body {
+  background: var(--bg-cream);
+  color: var(--text-dark);
+}
+
+.dark-mode .sidebar {
+  background: var(--bg-lavender-light);
+  border-right: 1px solid var(--border-color);
+}
+
+.dark-mode .topbar {
+  background: var(--bg-lavender-light);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.dark-mode .stat-card,
+.dark-mode .event-card,
+.dark-mode .task-card,
+.dark-mode .budget-card,
+.dark-mode .profile-section {
+  background: var(--bg-lavender-light);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.dark-mode .event-card:hover {
+  border-color: var(--primary-lavender);
+  box-shadow: 0 0 20px rgba(167, 139, 250, 0.3);
+}
+
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea {
+  background: var(--white);
+  color: var(--text-dark);
+  border: 1px solid var(--border-color);
+}
+
+.dark-mode input:focus,
+.dark-mode select:focus,
+.dark-mode textarea:focus {
+  border-color: var(--primary-lavender);
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.2);
+}
+
+.dark-mode .form-group label {
+  color: var(--text-light);
+}
+
+.dark-mode .nav-link {
+  color: var(--text-light);
+}
+
+.dark-mode .nav-link:hover {
+  background: rgba(167, 139, 250, 0.1);
+  color: var(--primary-lavender);
+}
+
+.dark-mode .nav-link.active {
+  background: var(--primary-lavender);
+  color: var(--text-dark);
+}
+
+.dark-mode .page-title {
+  color: var(--text-dark);
+}
+
+.dark-mode .page-subtitle {
+  color: var(--text-light);
+}
+
+.dark-mode .detail {
+  color: var(--text-light);
+}
+
+.dark-mode .status-badge {
+  background: rgba(167, 139, 250, 0.15);
+  color: var(--primary-lavender);
+}
+
+.dark-mode .status-badge.planning {
+  background: rgba(167, 139, 250, 0.2);
+  color: #a78bfa;
+}
+
+.dark-mode .status-badge.upcoming {
+  background: rgba(52, 211, 153, 0.2);
+  color: #34d399;
+}
+
+.dark-mode .status-badge.draft {
+  background: rgba(167, 169, 190, 0.2);
+  color: #a7a9be;
+}
+
+.dark-mode .kanban-column {
+  background: var(--bg-lavender-light);
+  border: 1px solid var(--border-color);
+}
+
+.dark-mode .column-header {
+  border-bottom-color: var(--primary-lavender);
+}
+
+.dark-mode .task-card {
+  background: var(--white);
+}
+
+.dark-mode .expenses-table {
+  background: var(--bg-lavender-light);
+}
+
+.dark-mode .expenses-table th {
+  background: var(--white);
+  color: var(--text-dark);
+}
+
+.dark-mode .expenses-table td {
+  color: var(--text-light);
+  border-top: 1px solid var(--border-color);
+}
+
+.dark-mode .category-tag {
+  background: rgba(167, 139, 250, 0.2);
+  color: var(--primary-lavender);
+}
+
+.dark-mode .amount {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.dark-mode .budget-card h3 {
+  color: var(--text-light);
+}
+
+.dark-mode .budget-amount {
+  color: var(--text-dark);
+}
+
+.dark-mode .budget-card.spent .budget-amount {
+  color: var(--primary-lavender);
+}
+
+.dark-mode .budget-card.remaining .budget-amount {
+  color: var(--success);
+}
+
+.dark-mode .progress-bar {
+  background: var(--white);
+}
+
+.dark-mode .progress-text {
+  color: var(--text-light);
+}
+
+.dark-mode .activity-item {
+  background: var(--bg-lavender-light);
+}
+
+.dark-mode .activity-text {
+  color: var(--text-dark);
+}
+
+.dark-mode .activity-time {
+  color: var(--text-light);
+}
+
+.dark-mode .modal-content {
+  background: var(--bg-lavender-light);
+  border: 1px solid var(--border-color);
+}
+
+.dark-mode .modal-header h2 {
+  color: var(--text-dark);
+}
+
+.dark-mode .close-btn {
+  color: var(--text-light);
+}
+
+.dark-mode .cancel-btn {
+  border-color: var(--border-color);
+  color: var(--text-light);
+}
+
+.dark-mode .cancel-btn:hover {
+  background: var(--white);
+  color: var(--text-dark);
+}
+
+.dark-mode .action-btn.secondary {
+  background: var(--white);
+  color: var(--primary-lavender);
+}
+
+.dark-mode .action-btn.danger {
+  background: rgba(248, 113, 113, 0.15);
+  color: var(--danger);
+}
+
+.dark-mode .action-btn.danger:hover {
+  background: var(--danger);
+  color: var(--text-dark);
+}
+
+.dark-mode .logout-btn {
+  border-color: var(--border-color);
+  color: var(--text-light);
+}
+
+.dark-mode .logout-btn:hover {
+  background: rgba(248, 113, 113, 0.15);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.dark-mode .theme-toggle-btn {
+  background: var(--white);
+  color: var(--text-dark);
+  border-color: var(--border-color);
+}
+
+.dark-mode .user-name {
+  color: var(--text-dark);
+}
+
+.dark-mode .user-role {
+  color: var(--text-light);
+}
+
+.dark-mode .info-item {
+  background: var(--white);
+}
+
+.dark-mode .info-label {
+  color: var(--text-light);
+}
+
+.dark-mode .info-item p {
+  color: var(--text-dark);
+}
+
+.dark-mode .event-not-found {
+  color: var(--text-light);
+}
+
+.dark-mode .back-button {
+  color: var(--primary-lavender);
+}
+
+.dark-mode .back-button:hover {
+  background: rgba(167, 139, 250, 0.1);
+}
+
+.dark-mode .search-input {
+  background: var(--bg-lavender-light);
+  color: var(--text-dark);
+  border-color: var(--border-color);
+}
+
+.dark-mode .search-input::placeholder {
+  color: var(--text-light);
+}
+
+.dark-mode .no-results {
+  color: var(--text-light);
+}
+
+.dark-mode .error-container h2 {
+  color: var(--danger);
+}
+
+.dark-mode .error-container p {
+  color: var(--text-light);
+}
+
+.dark-mode .section-title {
+  color: var(--text-dark);
+  border-bottom-color: var(--border-color);
+}
+
+.dark-mode .ecosystem-item {
+  background: var(--white);
+}
+
+.dark-mode .ecosystem-info h3 {
+  color: var(--text-dark);
+}
+
+.dark-mode .profile-name {
+  color: var(--text-dark);
+}
+
+.dark-mode .profile-bio {
+  color: var(--text-light);
+}
+
+.dark-mode .notification-info h3 {
+  color: var(--text-dark);
+}
+
+.dark-mode .notification-info p {
+  color: var(--text-light);
+}
+
+.dark-mode .session-info h4 {
+  color: var(--text-dark);
+}
+
+.dark-mode .session-info p {
+  color: var(--text-light);
+}
+
+.dark-mode .session-expires {
+  color: var(--text-light);
+}
+
+.dark-mode .login-card {
+  background: var(--bg-lavender-light);
+  border-color: var(--border-color);
+}
+
+.dark-mode .login-title {
+  color: var(--text-dark);
+}
+
+.dark-mode .login-subtitle {
+  color: var(--text-light);
+}
+
+.dark-mode .login-footer {
+  color: var(--text-light);
+}
+
+/* Smooth transitions for theme switching */
+.dark-mode * {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+body, .sidebar, .topbar, .stat-card, .event-card, .task-card, .budget-card, .expenses-table {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}

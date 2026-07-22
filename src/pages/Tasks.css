@@ -1,0 +1,233 @@
+.tasks-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.create-task-btn {
+  padding: 12px 24px;
+  background: var(--primary-lavender);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.create-task-btn:hover {
+  background: var(--primary-lavender-hover);
+}
+
+.kanban-board {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 20px 0;
+}
+
+.kanban-column {
+  flex: 1;
+  min-width: 300px;
+  background: var(--bg-lavender-light);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 3px solid;
+  margin-bottom: 16px;
+}
+
+.column-header h3 {
+  font-size: 1rem;
+  color: var(--text-dark);
+}
+
+.task-count {
+  background: var(--white);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.column-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.task-card {
+  background: var(--white);
+  padding: 16px;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.task-category {
+  display: inline-block;
+  padding: 4px 8px;
+  background: var(--bg-lavender-light);
+  color: var(--primary-lavender);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.task-title {
+  font-size: 1rem;
+  margin-bottom: 8px;
+  color: var(--text-dark);
+}
+
+.task-due {
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+
+.add-task-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+  background: var(--white);
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.add-task-form input {
+  flex: 2;
+  padding: 12px;
+  border: 1px solid var(--bg-lavender-light);
+  border-radius: 8px;
+}
+
+.add-task-form select {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid var(--bg-lavender-light);
+  border-radius: 8px;
+  background: var(--bg-cream);
+}
+
+.add-task-form button {
+  padding: 12px 24px;
+  background: var(--primary-lavender);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.task-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.move-btn {
+  background: none;
+  border: none;
+  color: var(--primary-lavender);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+/* Add to the bottom of Tasks.css */
+
+.dark-mode .add-task-form {
+  background: var(--bg-lavender-light);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.dark-mode .add-task-form input,
+.dark-mode .add-task-form select {
+  background: var(--white);
+  color: var(--text-dark);
+  border: 1px solid var(--border-color);
+}
+
+.dark-mode .add-task-form input:focus,
+.dark-mode .add-task-form select:focus {
+  border-color: var(--primary-lavender);
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.3);
+}
+
+.dark-mode .add-task-form button {
+  background: linear-gradient(135deg, var(--primary-lavender), #8b5cf6);
+  box-shadow: 0 4px 12px rgba(167, 139, 250, 0.4);
+}
+
+.dark-mode .add-task-form button:hover {
+  box-shadow: 0 6px 16px rgba(167, 139, 250, 0.6);
+}
+
+.dark-mode .kanban-column {
+  background: var(--bg-lavender-light);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.dark-mode .column-header h3 {
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+.dark-mode .column-header span {
+  background: var(--white);
+  color: var(--text-dark);
+}
+
+.dark-mode .task-card {
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.dark-mode .task-card:hover {
+  border-color: var(--primary-lavender);
+  box-shadow: 0 6px 16px rgba(167, 139, 250, 0.3);
+}
+
+.dark-mode .task-category {
+  background: rgba(167, 139, 250, 0.2);
+  color: var(--primary-lavender);
+  font-weight: 600;
+}
+
+.dark-mode .task-card h4 {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.dark-mode .move-btn {
+  color: var(--primary-lavender);
+  font-weight: 600;
+}
+
+.dark-mode .move-btn:hover {
+  color: var(--primary-lavender-hover);
+}
+
+.dark-mode .delete-btn {
+  color: var(--danger);
+}
+
+.dark-mode .delete-btn:hover {
+  color: #fca5a5;
+}

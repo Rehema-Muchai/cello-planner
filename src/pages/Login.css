@@ -1,0 +1,85 @@
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--bg-lavender-light);
+}
+
+.login-card {
+  background: var(--white);
+  padding: 50px 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  max-width: 450px;
+  width: 90%;
+  border-top: 5px solid var(--accent-gold);
+}
+
+.login-logo {
+  color: var(--primary-lavender);
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+}
+
+.login-subtitle {
+  color: var(--text-light);
+  margin-bottom: 32px;
+  font-size: 1.1rem;
+}
+
+.login-btn-main {
+  width: 100%;
+  padding: 14px;
+  background: var(--primary-lavender);
+  color: var(--white);
+  font-size: 1.1rem;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.login-btn-main:hover {
+  background: var(--primary-lavender-hover);
+}
+
+.login-footer {
+  margin-top: 20px;
+  font-size: 0.85rem;
+  color: #999;
+}
+
+/* Add to the bottom of Login.css */
+
+.dark-mode .login-page {
+  background: linear-gradient(135deg, #0f0e17 0%, #1a1932 100%);
+}
+
+.dark-mode .login-card {
+  background: var(--bg-lavender-light);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+}
+
+.dark-mode .login-logo {
+  color: var(--primary-lavender);
+  text-shadow: 0 0 30px rgba(167, 139, 250, 0.5);
+}
+
+.dark-mode .login-subtitle {
+  color: var(--text-light);
+}
+
+.dark-mode .login-btn-main {
+  background: linear-gradient(135deg, var(--primary-lavender), #8b5cf6);
+  box-shadow: 0 4px 20px rgba(167, 139, 250, 0.5);
+}
+
+.dark-mode .login-btn-main:hover {
+  box-shadow: 0 6px 30px rgba(167, 139, 250, 0.7);
+  transform: translateY(-2px);
+}
+
+.dark-mode .login-footer {
+  color: var(--text-light);
+}

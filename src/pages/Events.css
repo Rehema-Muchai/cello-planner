@@ -1,0 +1,253 @@
+/* Form Styling */
+.add-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+  background: var(--white);
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--bg-lavender-light);
+  align-items: end;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group input {
+  padding: 14px;
+  border: 1px solid var(--bg-lavender-light);
+  border-radius: 8px;
+  background: var(--bg-cream);
+  color: var(--text-dark);
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary-lavender);
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.2);
+}
+
+.create-event-btn {
+  padding: 14px 24px;
+  background: var(--primary-lavender);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  height: 48px; /* Match input height */
+}
+
+.create-event-btn:hover {
+  background: var(--primary-lavender-hover);
+  transform: translateY(-2px);
+}
+
+/* Search Bar */
+.search-input {
+  width: 100%;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  border: 1px solid var(--bg-lavender-light);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--text-dark);
+  font-size: 1rem;
+  box-shadow: var(--shadow);
+}
+
+/* Event Cards */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.event-card {
+  background: var(--white);
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--bg-lavender-light);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border-color: var(--primary-lavender);
+}
+
+.event-title {
+  color: var(--text-dark);
+  font-size: 1.25rem;
+  margin: 8px 0;
+}
+
+.detail {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-badge {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.planning { background: rgba(167, 139, 250, 0.2); color: #a78bfa; }
+.status-badge.upcoming { background: rgba(52, 211, 153, 0.2); color: #34d399; }
+.status-badge.draft { background: rgba(156, 163, 175, 0.2); color: #9ca3af; }
+
+/* Add to the bottom of Events.css */
+
+/* Better form styling */
+.dark-mode .add-form {
+  background: var(--bg-lavender-light);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.dark-mode .form-group label {
+  color: var(--text-light);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.8rem;
+}
+
+.dark-mode .form-group input {
+  background: var(--white);
+  color: var(--text-dark);
+  border: 1px solid var(--border-color);
+  font-size: 1rem;
+}
+
+.dark-mode .form-group input:focus {
+  border-color: var(--primary-lavender);
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.3);
+}
+
+.dark-mode .create-event-btn {
+  background: linear-gradient(135deg, var(--primary-lavender), #8b5cf6);
+  box-shadow: 0 4px 12px rgba(167, 139, 250, 0.4);
+}
+
+.dark-mode .create-event-btn:hover {
+  box-shadow: 0 6px 16px rgba(167, 139, 250, 0.6);
+}
+
+/* Better search bar */
+.dark-mode .search-input {
+  background: var(--bg-lavender-light);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.dark-mode .search-input:focus {
+  border-color: var(--primary-lavender);
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.3);
+}
+
+/* Better event cards */
+.dark-mode .event-card {
+  background: var(--bg-lavender-light);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+}
+
+.dark-mode .event-card:hover {
+  border-color: var(--primary-lavender);
+  box-shadow: 0 0 30px rgba(167, 139, 250, 0.3);
+  transform: translateY(-5px);
+}
+
+.dark-mode .event-title {
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+.dark-mode .detail {
+  color: var(--text-light);
+}
+
+.dark-mode .status-badge {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 6px 14px;
+}
+
+.dark-mode .event-card-link {
+  text-decoration: none;
+}
+
+.dark-mode .event-card-link:hover .event-title {
+  color: var(--primary-lavender);
+}
+
+/* Remove underlines from all links in event cards */
+.event-card-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.event-card-link * {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Make titles clickable but without underline */
+.event-title {
+  color: var(--text-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.event-card-link:hover .event-title {
+  color: var(--primary-lavender);
+}
+
+/* Style the details without underlines */
+.detail {
+  color: var(--text-light);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Dark mode specific */
+.dark-mode .event-card-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.dark-mode .event-card-link * {
+  text-decoration: none;
+}

@@ -1,0 +1,567 @@
+/* =========================================
+   1. BASE PAGE LAYOUT
+   ========================================= */
+.event-details-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.back-button {
+  background: transparent;
+  border: none;
+  color: var(--primary-lavender);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 24px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.back-button:hover {
+  background: var(--bg-lavender-light);
+  transform: translateX(-4px);
+}
+
+.event-not-found {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-light);
+}
+
+.event-not-found button {
+  margin-top: 20px;
+  padding: 12px 24px;
+  background: var(--primary-lavender);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* =========================================
+   2. EVENT DETAILS CARD
+   ========================================= */
+.event-details-card {
+  background: var(--white);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+}
+
+.event-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--bg-lavender-light);
+}
+
+.event-header h1 {
+  color: var(--text-dark);
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.status-badge {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-badge.planning { background: rgba(167, 139, 250, 0.2); color: #a78bfa; }
+.status-badge.upcoming { background: rgba(52, 211, 153, 0.2); color: #34d399; }
+.status-badge.draft { background: rgba(167, 169, 190, 0.2); color: #a7a9be; }
+
+.event-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.info-item {
+  background: var(--bg-cream);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  transition: all 0.2s;
+}
+
+.info-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary-lavender);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.info-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-bottom: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-item p {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 0;
+}
+
+/* =========================================
+   3. ACTION BUTTONS
+   ========================================= */
+.event-actions {
+  display: flex;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--bg-lavender-light);
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  flex: 1;
+  min-width: 150px;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-align: center;
+}
+
+.action-btn.primary {
+  background: linear-gradient(135deg, var(--primary-lavender), var(--primary-lavender-hover));
+  color: white;
+  box-shadow: 0 4px 12px rgba(167, 139, 250, 0.4);
+}
+
+.action-btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(167, 139, 250, 0.6);
+}
+
+.action-btn.secondary {
+  background: var(--bg-lavender-light);
+  color: var(--primary-lavender);
+  border: 1px solid var(--border-color);
+}
+
+.action-btn.secondary:hover {
+  background: var(--primary-lavender);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.action-btn.danger {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.action-btn.danger:hover {
+  background: var(--danger);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+/* =========================================
+   4. MODAL STYLES (Edit & Delete)
+   ========================================= */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  background: var(--white);
+  border-radius: 20px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border-color);
+  animation: slideUp 0.3s ease;
+  overflow: hidden;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 32px;
+  border-bottom: 2px solid var(--bg-lavender-light);
+  background: linear-gradient(135deg, var(--bg-lavender-light), var(--white));
+}
+
+.modal-header h2 {
+  color: var(--text-dark);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-light);
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.close-btn:hover {
+  background: var(--bg-lavender-light);
+  color: var(--text-dark);
+  transform: rotate(90deg);
+}
+
+.modal-body {
+  padding: 40px 32px;
+  text-align: center;
+}
+
+.modal-body p {
+  color: var(--text-dark);
+  margin-bottom: 16px;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.modal-body strong {
+  color: var(--primary-lavender);
+  font-weight: 700;
+}
+
+.warning-text {
+  color: var(--danger);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-top: 24px;
+  padding: 12px 16px;
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: 8px;
+  border-left: 4px solid var(--danger);
+  display: inline-block;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px 32px;
+  background: var(--bg-cream);
+  border-top: 1px solid var(--bg-lavender-light);
+}
+
+.cancel-btn {
+  padding: 12px 32px;
+  background: var(--white);
+  border: 2px solid var(--border-color);
+  color: var(--text-dark);
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.cancel-btn:hover {
+  background: var(--bg-lavender-light);
+  border-color: var(--primary-lavender);
+  color: var(--primary-lavender);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   5. DELETE MODAL SPECIFICS
+   ========================================= */
+.delete-modal {
+  max-width: 480px;
+}
+
+.delete-confirm-btn {
+  padding: 12px 32px;
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.3s;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+  min-width: 180px;
+}
+
+.delete-confirm-btn:hover {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.6);
+}
+
+.delete-confirm-btn:active {
+  transform: translateY(0);
+}
+
+/* =========================================
+   6. EDIT MODAL FORM STYLES
+   ========================================= */
+.modal-form {
+  padding: 32px;
+}
+
+.modal-form .form-group {
+  margin-bottom: 20px;
+}
+
+.modal-form label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-light);
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.modal-form input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-cream);
+  color: var(--text-dark);
+  font-size: 1rem;
+  transition: all 0.2s;
+  box-sizing: border-box; /* Important for padding */
+}
+
+.modal-form input:focus {
+  outline: none;
+  border-color: var(--primary-lavender);
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.2);
+  background: var(--white);
+}
+
+.save-btn {
+  padding: 12px 32px;
+  background: linear-gradient(135deg, var(--primary-lavender), var(--primary-lavender-hover));
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.3s;
+  box-shadow: 0 4px 12px rgba(167, 139, 250, 0.4);
+  min-width: 150px;
+}
+
+.save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(167, 139, 250, 0.6);
+}
+
+/* =========================================
+   7. DARK MODE OVERRIDES
+   ========================================= */
+.dark-mode .event-details-card {
+  background: var(--bg-lavender-light);
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-lg);
+}
+
+.dark-mode .event-header {
+  border-bottom-color: var(--border-color);
+}
+
+.dark-mode .event-header h1 {
+  color: var(--text-dark);
+}
+
+.dark-mode .info-item {
+  background: var(--white);
+}
+
+.dark-mode .info-item:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.dark-mode .info-item p {
+  color: var(--text-dark);
+}
+
+.dark-mode .action-btn.secondary {
+  background: var(--white);
+  color: var(--primary-lavender);
+}
+
+.dark-mode .action-btn.secondary:hover {
+  background: var(--primary-lavender);
+  color: white;
+}
+
+.dark-mode .action-btn.danger {
+  background: rgba(248, 113, 113, 0.15);
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.3);
+}
+
+.dark-mode .action-btn.danger:hover {
+  background: #ef4444;
+  color: white;
+}
+
+/* Dark Mode Modals */
+.dark-mode .modal-content {
+  background: var(--bg-lavender-light);
+  border-color: var(--border-color);
+}
+
+.dark-mode .modal-header {
+  background: linear-gradient(135deg, var(--white), var(--bg-lavender-light));
+  border-bottom-color: var(--border-color);
+}
+
+.dark-mode .modal-header h2 {
+  color: var(--text-dark);
+}
+
+.dark-mode .close-btn:hover {
+  background: var(--white);
+  color: var(--text-dark);
+}
+
+.dark-mode .modal-body p {
+  color: var(--text-dark);
+}
+
+.dark-mode .modal-actions {
+  background: var(--white);
+  border-top-color: var(--border-color);
+}
+
+.dark-mode .cancel-btn {
+  background: var(--bg-lavender-light);
+  border-color: var(--border-color);
+  color: var(--text-light);
+}
+
+.dark-mode .cancel-btn:hover {
+  background: var(--white);
+  border-color: var(--primary-lavender);
+  color: var(--primary-lavender);
+}
+
+.dark-mode .delete-confirm-btn {
+  background: linear-gradient(135deg, #f87171, #ef4444);
+  box-shadow: 0 4px 12px rgba(248, 113, 113, 0.4);
+}
+
+.dark-mode .delete-confirm-btn:hover {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  box-shadow: 0 6px 20px rgba(248, 113, 113, 0.6);
+}
+
+.dark-mode .modal-form input {
+  background: var(--white);
+  border-color: var(--border-color);
+  color: var(--text-dark);
+}
+
+.dark-mode .modal-form input:focus {
+  background: var(--bg-lavender-light);
+}
+
+.dark-mode .save-btn {
+  background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+}
+
+.dark-mode .save-btn:hover {
+  background: linear-gradient(135deg, #c4b5fd, #a78bfa);
+}
+
+/* === FIX: Delete Button Visibility === */
+.action-btn.danger {
+  background: rgba(239, 68, 68, 0.15) !important;
+  color: #dc2626 !important;
+  border: 2px solid rgba(239, 68, 68, 0.4) !important;
+  font-weight: 700 !important;
+  position: relative;
+  z-index: 1;
+}
+
+.action-btn.danger:hover {
+  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+  color: white !important;
+  border-color: #dc2626 !important;
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5) !important;
+  transform: translateY(-2px);
+}
+
+.action-btn.danger:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4) !important;
+}
+
+/* Dark mode fix */
+.dark-mode .action-btn.danger {
+  background: rgba(248, 113, 113, 0.2) !important;
+  color: #f87171 !important;
+  border-color: rgba(248, 113, 113, 0.5) !important;
+}
+
+.dark-mode .action-btn.danger:hover {
+  background: linear-gradient(135deg, #f87171, #ef4444) !important;
+  color: white !important;
+  border-color: #ef4444 !important;
+  box-shadow: 0 6px 20px rgba(248, 113, 113, 0.6) !important;
+}
